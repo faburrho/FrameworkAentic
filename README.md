@@ -91,6 +91,27 @@ docker compose -f infra/local/compose.yaml ps -a
 docker compose -f infra/local/compose.yaml logs --tail 80 ui api
 ```
 
-Esta base comprueba el arranque de la API y la conexión desde la UI.
-El worker permanece a la espera. Las tareas de negocio, la persistencia
-y los workflows Temporal se incorporan en los sprints siguientes.
+La Control Tower muestra el estado de la API. El worker queda a la
+espera de la integración con Temporal.
+
+## Probar SW-02 en Swagger
+
+Abre [Swagger](http://localhost:8000/docs), pulsa **Authorize** e introduce
+`frameworkagentic-local` o el valor de `SW02_DEV_TOKEN` de tu entorno.
+Es una identidad de desarrollo para una organización de prueba.
+
+1. En `POST /api/v1/projects`, envía
+   `{"key":"PILOTO","name":"Proyecto piloto"}` y copia el `project_id`.
+2. En `POST /api/v1/agents`, envía
+   `{"role":"CODING_AGENT","specialty":"backend","config_version":"1.0.0","model_policy":"LOCAL_ONLY"}`.
+3. En `POST /api/v1/projects/{project_id}/work-items`, usa el ID del paso 1 y envía
+   `{"title":"Validar el entorno","acceptance_criteria":["La API responde"],"status":"READY"}`.
+4. Consulta los recursos con sus operaciones `GET`. Para reiniciar y verificar
+   persistencia, usa `docker compose -f infra/local/compose.yaml restart db api`
+   y repite las consultas cuando la API vuelva a estar saludable.
+
+PostgreSQL guarda los registros y sus eventos de creación en una misma
+transacción. Compose usa el volumen `postgres_data` para conservarlos.
+El token de desarrollo y las credenciales de Compose son para uso local.
+La autenticación OIDC, la asignación de agentes y la ejecución de tareas
+quedan pendientes.

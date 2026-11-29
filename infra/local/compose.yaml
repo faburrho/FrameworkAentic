@@ -1,6 +1,29 @@
 services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: frameworkagentic
+      POSTGRES_USER: frameworkagentic
+      POSTGRES_PASSWORD: local_sw02_only
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "frameworkagentic", "-d", "frameworkagentic"]
+      interval: 3s
+      timeout: 2s
+      retries: 12
+
   api:
-    build: ../../services/platform-api
+    build:
+      context: ../..
+      dockerfile: services/platform-api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://frameworkagentic:local_sw02_only@db:5432/frameworkagentic
+      SW02_DEV_TOKEN: ${SW02_DEV_TOKEN:-frameworkagentic-local}
+      SW02_DEV_ORGANIZATION: 00000000-0000-4000-8000-000000000001
+    depends_on:
+      db:
+        condition: service_healthy
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     healthcheck:
@@ -26,3 +49,6 @@ services:
       interval: 5s
       timeout: 4s
       retries: 12
+
+volumes:
+  postgres_data:

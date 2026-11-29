@@ -14,6 +14,10 @@ h11==0.16.0
     # via uvicorn
 idna==3.20
     # via anyio
+psycopg==3.2.13
+    # via -r requirements.in
+psycopg-binary==3.2.13
+    # via psycopg
 pydantic==2.14.4
     # via fastapi
 pydantic-core==2.50.5
@@ -24,6 +28,7 @@ typing-extensions==4.16.0
     # via
     #   anyio
     #   fastapi
+    #   psycopg
     #   pydantic
     #   pydantic-core
     #   starlette
