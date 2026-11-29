@@ -66,3 +66,23 @@ Pendiente de confirmar en Gitea: URL y propietario del repositorio,
 rama protegida, permisos de escritura y responsables por área.
 
 El repositorio de trabajo está en [GitHub](https://github.com/faburrho/FrameworkAentic). Gitea sigue documentado como destino de integración del MVP.
+
+## Arranque local con Docker
+
+Desde la raíz, con Docker Compose v2 (Docker Desktop en Windows):
+
+```sh
+docker compose -f infra/local/compose.yaml up --build
+```
+
+- Control Tower: http://localhost:3000
+- OpenAPI interactivo: http://localhost:8000/docs
+- API: http://localhost:8000/health/live y http://localhost:8000/health/ready
+
+Los puertos se publican en localhost. Para cambiarlos, copia
+`infra/local/.env.example` a `infra/local/.env` y añade
+`--env-file infra/local/.env` antes de `-f` en el comando.
+
+Esta base comprueba el arranque de la API y la conexión desde la UI.
+El worker permanece a la espera. Las tareas de negocio, la persistencia
+y los workflows Temporal se incorporan en los sprints siguientes.
