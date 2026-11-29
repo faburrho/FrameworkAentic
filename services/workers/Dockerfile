@@ -1,6 +1,6 @@
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app/src
 WORKDIR /app
-COPY src ./src
+COPY --chown=65532:65532 src ./src
 USER 65532:65532
 CMD ["python", "-m", "aic_workers.main"]
