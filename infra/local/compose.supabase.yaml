@@ -1,0 +1,10 @@
+services:
+  db:
+    profiles: [local-postgres]
+
+  api:
+    depends_on: !reset {}
+    environment:
+      DATABASE_URL: ${SUPABASE_DATABASE_URL:?Configura SUPABASE_DATABASE_URL en el archivo de entorno}
+      DATABASE_SCHEMA: frameworkagentic
+      PGSSLMODE: require

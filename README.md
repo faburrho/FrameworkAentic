@@ -115,3 +115,26 @@ transacción. Compose usa el volumen `postgres_data` para conservarlos.
 El token de desarrollo y las credenciales de Compose son para uso local.
 La autenticación OIDC, la asignación de agentes y la ejecución de tareas
 quedan pendientes.
+
+## Usar PostgreSQL alojado en Supabase
+
+En Supabase, abre **Connect → Session pooler** y copia la cadena
+PostgreSQL. En `infra/local/`, copia `.env.supabase.example` como
+`.env.supabase` y completa `SUPABASE_DATABASE_URL` con esa cadena y la
+contraseña de la base de datos. Codifica los caracteres reservados de la
+contraseña en la URL y conserva `sslmode=require`. También puedes usar
+la conexión directa si tu equipo llega a ese host. Configura tu propio
+`SW02_DEV_TOKEN` para Swagger.
+
+```sh
+docker compose --env-file infra/local/.env.supabase -f infra/local/compose.yaml -f infra/local/compose.supabase.yaml up -d --build --wait
+```
+
+En este modo Compose no inicia el PostgreSQL local. La API aplica sus
+migraciones al esquema `frameworkagentic` de la base remota. Usa una
+base de desarrollo y un usuario con permiso para crear ese esquema y
+sus tablas. Los datos que ya existan en el volumen local requieren
+una migración aparte. Mantén `.env.supabase` fuera de Git.
+
+La conexión usa credenciales PostgreSQL. Las claves de la API de
+Supabase y la URL JWKS se usan para otras integraciones.

@@ -1,4 +1,5 @@
 import os
+from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
@@ -8,13 +9,21 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 
+@contextmanager
 def connect():
-    return psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row, connect_timeout=3)
+    with psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row, connect_timeout=5) as connection:
+        if schema := os.environ.get("DATABASE_SCHEMA"):
+            connection.execute(sql.SQL("SET LOCAL search_path TO {}").format(sql.Identifier(schema)))
+        yield connection
 
 
 def migrate():
     with connect() as connection:
         connection.execute("SELECT pg_advisory_xact_lock(20260002)")
+        if schema := os.environ.get("DATABASE_SCHEMA"):
+            connection.execute(
+                sql.SQL("CREATE SCHEMA IF NOT EXISTS {}").format(sql.Identifier(schema))
+            )
         connection.execute("CREATE TABLE IF NOT EXISTS schema_migrations (version text PRIMARY KEY)")
         for path in sorted(Path(os.environ["MIGRATIONS_DIR"]).glob("*.sql")):
             if not connection.execute(
