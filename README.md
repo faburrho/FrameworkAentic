@@ -72,7 +72,7 @@ El repositorio de trabajo está en [GitHub](https://github.com/faburrho/Framewor
 Desde la raíz, con Docker Compose v2 (Docker Desktop en Windows):
 
 ```sh
-docker compose -f infra/local/compose.yaml up --build
+docker compose -f infra/local/compose.yaml up --build --wait
 ```
 
 - Control Tower: http://localhost:3000
@@ -82,6 +82,14 @@ docker compose -f infra/local/compose.yaml up --build
 Los puertos se publican en localhost. Para cambiarlos, copia
 `infra/local/.env.example` a `infra/local/.env` y añade
 `--env-file infra/local/.env` antes de `-f` en el comando.
+
+Si Control Tower no abre, comprueba si `ui` y `api` aparecen como
+`healthy` y revisa los logs:
+
+```sh
+docker compose -f infra/local/compose.yaml ps -a
+docker compose -f infra/local/compose.yaml logs --tail 80 ui api
+```
 
 Esta base comprueba el arranque de la API y la conexión desde la UI.
 El worker permanece a la espera. Las tareas de negocio, la persistencia
