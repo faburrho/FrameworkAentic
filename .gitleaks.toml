@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "supabase-secret-key"
+description = "Supabase secret API key"
+regex = '''\bsb_secret_[A-Za-z0-9_-]{20,}\b'''
+
+[[rules]]
+id = "supabase-database-uri"
+description = "Supabase database URI containing a password"
+regex = '''postgres(?:ql)?://[^\s:@]+:([^\s@]+)@(?:db\.[a-z0-9]{20}\.supabase\.co|aws-[a-z0-9-]+\.pooler\.supabase\.com):[0-9]+'''
+secretGroup = 1

@@ -19,17 +19,15 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="FrameworkAgentic Platform API", version="1.0.0", lifespan=lifespan)
+class PlatformAPI(FastAPI):
+    def openapi(self):
+        if self.openapi_schema is None:
+            self.openapi_schema = build_openapi(self)
+        return self.openapi_schema
+
+
+app = PlatformAPI(title="FrameworkAgentic Platform API", version="1.0.0", lifespan=lifespan)
 app.include_router(router)
-
-
-def openapi():
-    if app.openapi_schema is None:
-        app.openapi_schema = build_openapi(app)
-    return app.openapi_schema
-
-
-app.openapi = openapi
 
 
 @app.middleware("http")
