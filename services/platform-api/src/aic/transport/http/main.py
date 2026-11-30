@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from aic.adapters.postgres import connect, migrate
+from aic.transport.http.openapi import build_openapi
 from aic.transport.http.resources import router
 
 
@@ -20,6 +21,15 @@ async def lifespan(app):
 
 app = FastAPI(title="FrameworkAgentic Platform API", version="1.0.0", lifespan=lifespan)
 app.include_router(router)
+
+
+def openapi():
+    if app.openapi_schema is None:
+        app.openapi_schema = build_openapi(app)
+    return app.openapi_schema
+
+
+app.openapi = openapi
 
 
 @app.middleware("http")

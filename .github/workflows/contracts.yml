@@ -1,0 +1,16 @@
+name: Contratos
+
+on: [push, pull_request]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: services/platform-api/src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r services/platform-api/requirements.lock -r packages/contracts/requirements.txt
+      - run: python scripts/contracts.py --check

@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentRegistered",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "organization_id",
+    "project_id",
+    "aggregate_id",
+    "occurred_at",
+    "correlation_id",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "const": "AgentRegistered"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "organization_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Tenant que posee el agregado."
+    },
+    "project_id": {
+      "type": "null"
+    },
+    "aggregate_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Coincide con agent_id del payload."
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Coincide con X-Trace-Id para eventos originados por HTTP."
+    },
+    "payload": {
+      "properties": {
+        "role": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Role"
+        },
+        "specialty": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Specialty"
+        },
+        "config_version": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Config Version"
+        },
+        "allowed_tools": {
+          "items": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "type": "array",
+          "maxItems": 100,
+          "title": "Allowed Tools"
+        },
+        "model_policy": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Model Policy"
+        },
+        "organization_id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Organization Id"
+        },
+        "agent_id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Agent Id"
+        },
+        "status": {
+          "type": "string",
+          "const": "ACTIVE",
+          "title": "Status"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "role",
+        "specialty",
+        "config_version",
+        "allowed_tools",
+        "model_policy",
+        "organization_id",
+        "agent_id",
+        "status",
+        "created_at"
+      ],
+      "title": "Agent"
+    }
+  }
+}
