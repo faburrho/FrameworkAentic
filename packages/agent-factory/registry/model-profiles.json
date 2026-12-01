@@ -1,0 +1,32 @@
+{
+  "status": "unconfigured",
+  "note": "Capability labels, not vendor model IDs. Runtime must verify mapping, access, cost and approval.",
+  "routing_order": [
+    "certified-artifact",
+    "deterministic-tool",
+    "approved-local-model",
+    "approved-paid-model"
+  ],
+  "profiles": {
+    "instant": {
+      "provider_model_id": null,
+      "enabled": false,
+      "purpose": "summaries and simple documentation"
+    },
+    "medium": {
+      "provider_model_id": null,
+      "enabled": false,
+      "purpose": "implementation, planning, tests"
+    },
+    "high": {
+      "provider_model_id": null,
+      "enabled": false,
+      "purpose": "architecture, security and complex engineering"
+    },
+    "extra-high": {
+      "provider_model_id": null,
+      "enabled": false,
+      "purpose": "cross-system tradeoffs and complex design"
+    }
+  }
+}

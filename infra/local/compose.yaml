@@ -20,6 +20,7 @@ services:
     environment:
       DATABASE_URL: postgresql://frameworkagentic:local_sw02_only@db:5432/frameworkagentic
       SW02_DEV_TOKEN: ${SW02_DEV_TOKEN:-frameworkagentic-local}
+      SW02_DEV_IDENTITIES: ${SW02_DEV_IDENTITIES:-}
       SW02_DEV_ORGANIZATION: 00000000-0000-4000-8000-000000000001
     depends_on:
       db:

@@ -1,0 +1,175 @@
+{
+  "database": "frameworkagentic",
+  "collection": "api_transactions",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "additionalProperties": false,
+        "required": [
+          "_id",
+          "schema_version",
+          "trace_id",
+          "organization_id",
+          "project_id",
+          "occurred_at",
+          "operator",
+          "request",
+          "response",
+          "backend"
+        ],
+        "properties": {
+          "_id": {
+            "bsonType": "objectId"
+          },
+          "schema_version": {
+            "bsonType": "int",
+            "enum": [
+              1
+            ]
+          },
+          "trace_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+          },
+          "organization_id": {
+            "bsonType": "string",
+            "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+          },
+          "project_id": {
+            "oneOf": [
+              {
+                "bsonType": "string",
+                "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"
+              },
+              {
+                "bsonType": "null"
+              }
+            ]
+          },
+          "occurred_at": {
+            "bsonType": "date"
+          },
+          "operator": {
+            "bsonType": "object",
+            "additionalProperties": false,
+            "required": [
+              "subject_id",
+              "type"
+            ],
+            "properties": {
+              "subject_id": {
+                "bsonType": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "type": {
+                "enum": [
+                  "human",
+                  "service",
+                  "agent"
+                ]
+              }
+            }
+          },
+          "request": {
+            "bsonType": "object",
+            "additionalProperties": false,
+            "required": [
+              "method",
+              "route"
+            ],
+            "properties": {
+              "method": {
+                "enum": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "PATCH",
+                  "DELETE",
+                  "OPTIONS",
+                  "HEAD"
+                ]
+              },
+              "route": {
+                "bsonType": "string",
+                "minLength": 1,
+                "maxLength": 240
+              }
+            }
+          },
+          "response": {
+            "bsonType": "object",
+            "additionalProperties": false,
+            "required": [
+              "status_code",
+              "duration_ms",
+              "error_code"
+            ],
+            "properties": {
+              "status_code": {
+                "bsonType": "int",
+                "minimum": 100,
+                "maximum": 599
+              },
+              "duration_ms": {
+                "bsonType": [
+                  "int",
+                  "long"
+                ],
+                "minimum": 0
+              },
+              "error_code": {
+                "bsonType": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^[A-Z][A-Z0-9_]{0,79}$"
+              }
+            }
+          },
+          "backend": {
+            "bsonType": "object",
+            "additionalProperties": false,
+            "required": [
+              "service",
+              "operation"
+            ],
+            "properties": {
+              "service": {
+                "enum": [
+                  "platform-api"
+                ]
+              },
+              "operation": {
+                "bsonType": "string",
+                "pattern": "^[a-z][a-z0-9_.-]{0,119}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "validationLevel": "strict",
+    "validationAction": "error"
+  },
+  "indexes": [
+    {
+      "name": "org_trace_unique",
+      "key": {
+        "organization_id": 1,
+        "trace_id": 1
+      },
+      "unique": true
+    },
+    {
+      "name": "org_project_time_trace",
+      "key": {
+        "organization_id": 1,
+        "project_id": 1,
+        "occurred_at": -1,
+        "trace_id": -1
+      }
+    }
+  ]
+}

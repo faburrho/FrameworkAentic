@@ -1,0 +1,32 @@
+[
+  {
+    "name": "certified-component-lookup",
+    "path": "skills/certified-component-lookup/SKILL.md",
+    "version": "1.0.0"
+  },
+  {
+    "name": "task-planning",
+    "path": "skills/task-planning/SKILL.md",
+    "version": "1.0.0"
+  },
+  {
+    "name": "evidence-reporting",
+    "path": "skills/evidence-reporting/SKILL.md",
+    "version": "1.0.0"
+  },
+  {
+    "name": "incident-escalation",
+    "path": "skills/incident-escalation/SKILL.md",
+    "version": "1.0.0"
+  },
+  {
+    "name": "secure-tool-use",
+    "path": "skills/secure-tool-use/SKILL.md",
+    "version": "1.0.0"
+  },
+  {
+    "name": "component-certification",
+    "path": "skills/component-certification/SKILL.md",
+    "version": "1.0.0"
+  }
+]

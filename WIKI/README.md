@@ -12,6 +12,21 @@
 
 SW01-06 queda pendiente. El estado de las demás historias se mantiene en el [backlog](../docs/03_backlog_sw01.md).
 
+## Diseños del MVP
+
+- [Arquitectura de componentes](Arquitectura.md)
+- [Despliegue](Despliegue.md)
+- [Base de datos SQL](Base-de-datos-SQL.md)
+- [Base de datos NoSQL](Base-de-datos-NoSQL.md)
+- [Base de datos vectorial](Base-de-datos-Vectorial.md)
+- [Herramientas OpenHands](OpenHands.md)
+- [Integración de servicios](Integracion.md)
+- [Orquestación de agentes](Orquestacion-de-agentes.md)
+
+## Relevo de trabajo
+
+- [Guía de relevo para agentes](Guia-de-relevo.md)
+
 ## Trazabilidad
 
 La documentación se basa en los cambios publicados en `DEV`. La búsqueda en GitHub y la revisión de referencias remotas quedaron sin pull requests visibles. Cada historia enlaza los commits correspondientes para consultar los diffs.

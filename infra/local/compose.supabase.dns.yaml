@@ -1,0 +1,4 @@
+services:
+  api:
+    dns:
+      - ${SUPABASE_DNS_SERVER:-8.8.8.8}

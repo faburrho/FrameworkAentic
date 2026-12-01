@@ -1,0 +1,101 @@
+{
+  "tenant_id": "demo-tenant",
+  "project_id": "shoppingstore-demo",
+  "run_id": "demo-run-001",
+  "plan_version": 1,
+  "mode": "PLAN",
+  "daily_token_cap": 300000,
+  "remaining_tokens": 300000,
+  "approved_remaining_usd_micros": 0,
+  "tasks": [
+    {
+      "id": "01",
+      "role_id": "AIC-AG-004",
+      "dependencies": [],
+      "state": "PLANNED",
+      "estimated_tokens": 2000,
+      "estimated_cost_usd_micros": 0,
+      "model_effort": "instant",
+      "tool_id": "local-demo-unverified",
+      "acceptance": [
+        "Document verifiable output for this assigned role."
+      ]
+    },
+    {
+      "id": "02",
+      "role_id": "AIC-AG-008",
+      "dependencies": [
+        "01"
+      ],
+      "state": "PLANNED",
+      "estimated_tokens": 5000,
+      "estimated_cost_usd_micros": 0,
+      "model_effort": "high",
+      "tool_id": "local-demo-unverified",
+      "acceptance": [
+        "Document verifiable output for this assigned role."
+      ]
+    },
+    {
+      "id": "03",
+      "role_id": "AIC-AG-010",
+      "dependencies": [
+        "02"
+      ],
+      "state": "PLANNED",
+      "estimated_tokens": 8000,
+      "estimated_cost_usd_micros": 0,
+      "model_effort": "medium",
+      "tool_id": "local-demo-unverified",
+      "acceptance": [
+        "Document verifiable output for this assigned role."
+      ]
+    },
+    {
+      "id": "04",
+      "role_id": "AIC-AG-011",
+      "dependencies": [
+        "02"
+      ],
+      "state": "PLANNED",
+      "estimated_tokens": 8000,
+      "estimated_cost_usd_micros": 0,
+      "model_effort": "medium",
+      "tool_id": "local-demo-unverified",
+      "acceptance": [
+        "Document verifiable output for this assigned role."
+      ]
+    },
+    {
+      "id": "05",
+      "role_id": "AIC-AG-016",
+      "dependencies": [
+        "03",
+        "04"
+      ],
+      "state": "PLANNED",
+      "estimated_tokens": 4000,
+      "estimated_cost_usd_micros": 0,
+      "model_effort": "medium",
+      "tool_id": "local-demo-unverified",
+      "acceptance": [
+        "Document verifiable output for this assigned role."
+      ]
+    },
+    {
+      "id": "06",
+      "role_id": "AIC-AG-021",
+      "dependencies": [
+        "05"
+      ],
+      "state": "PLANNED",
+      "estimated_tokens": 2000,
+      "estimated_cost_usd_micros": 0,
+      "model_effort": "high",
+      "tool_id": "local-demo-unverified",
+      "acceptance": [
+        "Document verifiable output for this assigned role."
+      ]
+    }
+  ]
+}

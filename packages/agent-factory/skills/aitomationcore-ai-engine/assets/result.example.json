@@ -1,0 +1,29 @@
+{
+  "task_id": "01",
+  "project_id": "shoppingstore-demo",
+  "tenant_id": "demo-tenant",
+  "role_id": "AIC-AG-004",
+  "status": "BLOCKED",
+  "summary": "Resultado de ejemplo del plan ShoppingStore.",
+  "changed_paths": [],
+  "evidence_refs": [],
+  "assumptions": [],
+  "blockers": [
+    "Illustrative record only; no execution performed."
+  ],
+  "next_actions": [
+    "Inspect project requirements before execution."
+  ],
+  "validations": [
+    {
+      "criterion": "Document verifiable output for this assigned role.",
+      "status": "NOT_RUN",
+      "evidence_refs": []
+    }
+  ],
+  "usage": {
+    "measurement_status": "unknown",
+    "tokens": null,
+    "cost_usd_micros": null
+  }
+}

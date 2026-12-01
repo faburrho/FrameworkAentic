@@ -10,6 +10,9 @@ CONTRACTS = Path(__file__).resolve().parents[1] / "packages" / "contracts"
 EVENTS = {
     "ProjectCreated": ("Project", "project_id"),
     "AgentRegistered": ("Agent", "agent_id"),
+    "ProjectAgentAssigned": ("ProjectAgent", "agent_id"),
+    "ProjectRequirementCreated": ("ProjectRequirement", "requirement_id"),
+    "ProjectRequirementReviewed": ("ProjectRequirement", "requirement_id"),
     "WorkItemCreated": ("WorkItem", "work_item_id"),
     "WorkItemStatusChanged": (None, "work_item_id"),
 }
@@ -33,6 +36,11 @@ def event_schema(name, model, aggregate_field, models):
     }
     if model:
         payload = dict(models[model])
+        if model == "ProjectAgent":
+            payload["properties"] = {
+                **payload["properties"],
+                "skills": {**payload["properties"]["skills"], "items": models["SkillVersion"]},
+            }
         # Campos siempre presentes en el registro persistido y emitido por el outbox.
         payload["required"] = list(payload["properties"])
     else:

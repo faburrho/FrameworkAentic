@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjectRequirementCreated",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "organization_id",
+    "project_id",
+    "aggregate_id",
+    "occurred_at",
+    "correlation_id",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "const": "ProjectRequirementCreated"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "organization_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Tenant que posee el agregado."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "aggregate_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Coincide con requirement_id del payload."
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Coincide con X-Trace-Id para eventos originados por HTTP."
+    },
+    "payload": {
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Organization Id"
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Project Id"
+        },
+        "requirement_id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Requirement Id"
+        },
+        "agent_id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Agent Id"
+        },
+        "code": {
+          "type": "string",
+          "title": "Code"
+        },
+        "title": {
+          "type": "string",
+          "title": "Title"
+        },
+        "description": {
+          "type": "string",
+          "title": "Description"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "PENDING",
+            "APPROVED",
+            "REJECTED"
+          ],
+          "title": "Status"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Created At"
+        },
+        "reviewed_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reviewed By"
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Reviewed At"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "organization_id",
+        "project_id",
+        "requirement_id",
+        "agent_id",
+        "code",
+        "title",
+        "description",
+        "status",
+        "created_at",
+        "reviewed_by",
+        "reviewed_at"
+      ],
+      "title": "ProjectRequirement"
+    }
+  }
+}

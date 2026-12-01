@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ProjectAgentAssigned",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "organization_id",
+    "project_id",
+    "aggregate_id",
+    "occurred_at",
+    "correlation_id",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "const": "ProjectAgentAssigned"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "organization_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Tenant que posee el agregado."
+    },
+    "project_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "aggregate_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Coincide con agent_id del payload."
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Coincide con X-Trace-Id para eventos originados por HTTP."
+    },
+    "payload": {
+      "properties": {
+        "organization_id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Organization Id"
+        },
+        "project_id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Project Id"
+        },
+        "agent_id": {
+          "type": "string",
+          "format": "uuid",
+          "title": "Agent Id"
+        },
+        "role_id": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Role Id"
+        },
+        "role_version": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Role Version"
+        },
+        "agent_config_version": {
+          "type": "string",
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Agent Config Version"
+        },
+        "skills": {
+          "items": {
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Name"
+              },
+              "version": {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 1,
+                "title": "Version"
+              }
+            },
+            "additionalProperties": false,
+            "type": "object",
+            "required": [
+              "name",
+              "version"
+            ],
+            "title": "SkillVersion"
+          },
+          "type": "array",
+          "title": "Skills"
+        },
+        "updated_by": {
+          "type": "string",
+          "title": "Updated By"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "title": "Updated At"
+        }
+      },
+      "additionalProperties": false,
+      "type": "object",
+      "required": [
+        "organization_id",
+        "project_id",
+        "agent_id",
+        "role_id",
+        "role_version",
+        "agent_config_version",
+        "skills",
+        "updated_by",
+        "updated_at"
+      ],
+      "title": "ProjectAgent"
+    }
+  }
+}

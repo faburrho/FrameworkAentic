@@ -1,0 +1,47 @@
+@startuml
+title FrameworkAgentic - Integración propuesta con Temporal
+skinparam componentStyle rectangle
+left to right direction
+
+actor Operador as User
+component "Agentic SDLC Engine\nCiclo de vida del desarrollo" as SDLC
+component "aitomationcore-ai-engine\nMotor de orquestación" as Engine
+component "Engine Prompting AI\nMotor de prompts" as Prompting
+rectangle FrameworkAgentic {
+  component "Control Tower" as UI
+  component "Platform API" as API
+  component "Adaptadores de salida autorizada" as Egress
+  database "PostgreSQL\nTareas, aprobaciones y outbox" as PG
+  component "Despachador del outbox\nWorkflowPort" as Dispatch
+  component "Worker Python\nWorkflows y actividades" as Worker
+  component "Proyector de histórico" as Projection
+}
+cloud "Internet y servicios externos" as Internet
+cloud "Temporal Service\nHistorial y cola de tareas" as Temporal
+component "Adaptador de ejecución\nSimulado en la primera prueba" as Adapter
+database "MongoDB Atlas\nHistórico proyectado" as Mongo
+
+User --> UI : Consulta y aprobación
+SDLC --> API : Consulta requisitos aprobados y registra avance
+SDLC --> Engine : Solicita orquestar el plan de desarrollo
+Engine --> Prompting : Solicita preparar el prompt con contexto autorizado
+Engine --> API : Plan, asignaciones y solicitudes de despacho
+Prompting --> API : Solicita acceso externo si aplica
+API --> Egress : Valida operación, destino y alcance
+Egress --> Internet : Ejecuta operación y registra evidencia
+API --> Engine : Estado y resultados para continuar el plan
+UI --> API : Consultas y decisiones
+API --> PG : Guarda estado y eventos
+Dispatch --> PG : Lee solicitudes pendientes
+Dispatch --> Temporal : Inicia con ID estable
+API --> Temporal : Señal tras persistir decisión
+Worker --> Temporal : Consume la cola compartida
+Worker --> PG : Revalida y persiste resultados
+Worker --> Adapter : Ejecuta actividad autorizada
+Projection --> PG : Lee eventos confirmados
+Projection --> Mongo : Proyecta por event_id
+
+note bottom of Projection
+  Integración posterior, SW01-06.04
+end note
+@enduml

@@ -10,11 +10,12 @@ from starlette.exceptions import HTTPException
 
 from aic.adapters.postgres import connect, migrate
 from aic.transport.http.openapi import build_openapi
-from aic.transport.http.resources import router
+from aic.transport.http.resources import development_identities, router
 
 
 @asynccontextmanager
 async def lifespan(app):
+    development_identities()
     migrate()
     yield
 

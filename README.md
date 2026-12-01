@@ -98,10 +98,19 @@ espera de la integración con Temporal.
 
 Abre [Swagger](http://localhost:8000/docs), pulsa **Authorize** e introduce
 `frameworkagentic-local` o el valor de `SW02_DEV_TOKEN` de tu entorno.
+
+Para probar varias organizaciones, define SW02_DEV_IDENTITIES en el archivo de entorno local.
+Su valor es una lista JSON de objetos con token, organization_id (UUID) y subject. Usa un token
+distinto y aleatorio por identidad. Cuando se configura la lista, se desactiva el token de
+desarrollo anterior. Platform API deriva la organización del bearer y Control Tower muestra
+solo los proyectos de esa sesión. Este mecanismo corresponde al entorno de desarrollo.
 Es una identidad de desarrollo para una organización de prueba.
 
 1. En `POST /api/v1/projects`, envía
-   `{"key":"PILOTO","name":"Proyecto piloto"}` y copia el `project_id`.
+   `{"key":"PILOTO","name":"Proyecto piloto","description":"APP para ventas"}` y copia el `project_id`.
+   Platform API asigna el analista con requirements-analysis y registra borradores en estado
+   PENDING. Control Tower abre la vista Requisitos. La revisión aprobada o rechazada se guarda
+   con su responsable y fecha. Para el alta inicial se usan plantillas locales.
 2. En `POST /api/v1/agents`, envía
    `{"role":"CODING_AGENT","specialty":"backend","config_version":"1.0.0","model_policy":"LOCAL_ONLY"}`.
 3. En `POST /api/v1/projects/{project_id}/work-items`, usa el ID del paso 1 y envía

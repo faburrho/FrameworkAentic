@@ -1,0 +1,35 @@
+{
+  "task_id": "T04",
+  "project_id": "shoppingstore-demo",
+  "tenant_id": "demo-tenant",
+  "role_id": "AIC-AG-011",
+  "role_version": "1.0.0",
+  "objective": "Implement read-only product catalog endpoint against the approved contract.",
+  "repository_ref": "example-only: shoppingstore@approved-commit",
+  "target_environment": "isolated-development",
+  "authorization_ref": "example-only: not a real approval",
+  "policy_version": "1.0.0",
+  "skills": [
+    "backend-development",
+    "task-planning",
+    "certified-component-lookup",
+    "evidence-reporting"
+  ],
+  "dependencies": [
+    "T03"
+  ],
+  "acceptance_criteria": [
+    "API returns only authorized tenant products",
+    "Contract and unit tests pass"
+  ],
+  "allowed_tools": [],
+  "budget": {
+    "max_tokens": 8000,
+    "max_cost_usd_micros": 0,
+    "currency": "USD"
+  },
+  "context_refs": [
+    "example-only: approved API contract"
+  ],
+  "attempt": 1
+}

@@ -1,0 +1,34 @@
+{
+  "task_id": "T04",
+  "project_id": "shoppingstore-demo",
+  "tenant_id": "demo-tenant",
+  "role_id": "AIC-AG-011",
+  "status": "BLOCKED",
+  "summary": "Illustrative result: no real repository or tool authorization is supplied.",
+  "changed_paths": [],
+  "evidence_refs": [],
+  "assumptions": [],
+  "blockers": [
+    "Repository and authorization are illustrative only."
+  ],
+  "next_actions": [
+    "Provide verified repository reference and allowed tools."
+  ],
+  "validations": [
+    {
+      "criterion": "API returns only authorized tenant products",
+      "status": "NOT_RUN",
+      "evidence_refs": []
+    },
+    {
+      "criterion": "Contract and unit tests pass",
+      "status": "NOT_RUN",
+      "evidence_refs": []
+    }
+  ],
+  "usage": {
+    "measurement_status": "unknown",
+    "tokens": null,
+    "cost_usd_micros": null
+  }
+}

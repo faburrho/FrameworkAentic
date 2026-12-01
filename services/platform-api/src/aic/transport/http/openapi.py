@@ -6,7 +6,7 @@ TRACE_HEADER = {"description": "Identificador de correlación del servidor.", "s
 ERROR_DETAILS = {
     "401": "Falta un token de desarrollo válido.",
     "404": "El recurso no existe dentro de la organización y el proyecto del solicitante.",
-    "409": "La clave del proyecto ya existe en la organización.",
+    "409": "El registro entra en conflicto con el estado actual.",
     "422": "La solicitud no cumple las restricciones del contrato.",
     "503": "PostgreSQL no está disponible.",
 }
@@ -53,7 +53,7 @@ def build_openapi(app):
                 error_codes.extend(["401", "503"])
                 if "{" in path:
                     error_codes.append("404")
-                if path == "/api/v1/projects" and method == "post":
+                if (path == "/api/v1/projects" and method == "post") or path.endswith("/review"):
                     error_codes.append("409")
             elif path == "/health/ready":
                 error_codes.append("503")

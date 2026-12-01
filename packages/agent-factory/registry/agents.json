@@ -1,0 +1,338 @@
+[
+  {
+    "id": "AIC-AG-001",
+    "role": "factory-director",
+    "title": "AI Factory Director",
+    "version": "1.0.0",
+    "context": "agents/factory-director/CONTEXT.md",
+    "skills": [
+      "portfolio-management"
+    ],
+    "preferred_profile": "high",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-002",
+    "role": "agent-orchestrator",
+    "title": "Agent Orchestrator",
+    "version": "1.0.0",
+    "context": "agents/agent-orchestrator/CONTEXT.md",
+    "skills": [
+      "agent-orchestration"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-003",
+    "role": "ai-control-tower",
+    "title": "AI Control Tower",
+    "version": "1.0.0",
+    "context": "agents/ai-control-tower/CONTEXT.md",
+    "skills": [
+      "execution-governance"
+    ],
+    "preferred_profile": "high",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-004",
+    "role": "product-owner",
+    "title": "Product Owner",
+    "version": "1.0.0",
+    "context": "agents/product-owner/CONTEXT.md",
+    "skills": [
+      "product-backlog"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-005",
+    "role": "business-analyst",
+    "title": "Business Analyst",
+    "version": "1.0.0",
+    "context": "agents/business-analyst/CONTEXT.md",
+    "skills": [
+      "requirements-analysis"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "expansion",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-006",
+    "role": "scrum-master",
+    "title": "Scrum Master",
+    "version": "1.0.0",
+    "context": "agents/scrum-master/CONTEXT.md",
+    "skills": [
+      "agile-delivery"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "expansion",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-007",
+    "role": "enterprise-architect",
+    "title": "Enterprise Architect",
+    "version": "1.0.0",
+    "context": "agents/enterprise-architect/CONTEXT.md",
+    "skills": [
+      "enterprise-architecture"
+    ],
+    "preferred_profile": "extra-high",
+    "rollout": "expansion",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-008",
+    "role": "solution-architect",
+    "title": "Solution Architect",
+    "version": "1.0.0",
+    "context": "agents/solution-architect/CONTEXT.md",
+    "skills": [
+      "solution-design"
+    ],
+    "preferred_profile": "high",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-009",
+    "role": "ux-ui-designer",
+    "title": "UX/UI Designer",
+    "version": "1.0.0",
+    "context": "agents/ux-ui-designer/CONTEXT.md",
+    "skills": [
+      "ux-design"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "expansion",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-010",
+    "role": "frontend-engineer",
+    "title": "Frontend Engineer",
+    "version": "1.0.0",
+    "context": "agents/frontend-engineer/CONTEXT.md",
+    "skills": [
+      "frontend-development"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-011",
+    "role": "backend-engineer",
+    "title": "Backend Engineer",
+    "version": "1.0.0",
+    "context": "agents/backend-engineer/CONTEXT.md",
+    "skills": [
+      "backend-development"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-012",
+    "role": "integration-engineer",
+    "title": "Integration Engineer",
+    "version": "1.0.0",
+    "context": "agents/integration-engineer/CONTEXT.md",
+    "skills": [
+      "enterprise-integration"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "expansion",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-013",
+    "role": "data-engineer",
+    "title": "Data Engineer",
+    "version": "1.0.0",
+    "context": "agents/data-engineer/CONTEXT.md",
+    "skills": [
+      "data-pipelines"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "expansion",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-014",
+    "role": "database-administrator",
+    "title": "Database Administrator",
+    "version": "1.0.0",
+    "context": "agents/database-administrator/CONTEXT.md",
+    "skills": [
+      "database-engineering"
+    ],
+    "preferred_profile": "high",
+    "rollout": "expansion",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-015",
+    "role": "ai-engineer",
+    "title": "AI Engineer",
+    "version": "1.0.0",
+    "context": "agents/ai-engineer/CONTEXT.md",
+    "skills": [
+      "agentic-ai-development"
+    ],
+    "preferred_profile": "high",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-016",
+    "role": "qa-engineer",
+    "title": "QA Engineer",
+    "version": "1.0.0",
+    "context": "agents/qa-engineer/CONTEXT.md",
+    "skills": [
+      "quality-assurance"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-017",
+    "role": "security-engineer",
+    "title": "Security Engineer",
+    "version": "1.0.0",
+    "context": "agents/security-engineer/CONTEXT.md",
+    "skills": [
+      "application-security"
+    ],
+    "preferred_profile": "high",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-018",
+    "role": "code-reviewer",
+    "title": "Code Reviewer",
+    "version": "1.0.0",
+    "context": "agents/code-reviewer/CONTEXT.md",
+    "skills": [
+      "code-review"
+    ],
+    "preferred_profile": "high",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-OPS-DO-001",
+    "role": "devsecops-engineer",
+    "title": "DevSecOps Engineer",
+    "version": "1.0.0",
+    "context": "agents/devsecops-engineer/CONTEXT.md",
+    "skills": [
+      "platform-delivery"
+    ],
+    "preferred_profile": "high",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-020",
+    "role": "sre-engineer",
+    "title": "SRE Engineer",
+    "version": "1.0.0",
+    "context": "agents/sre-engineer/CONTEXT.md",
+    "skills": [
+      "site-reliability"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "expansion",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-021",
+    "role": "release-manager",
+    "title": "Release Manager",
+    "version": "1.0.0",
+    "context": "agents/release-manager/CONTEXT.md",
+    "skills": [
+      "release-certification"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "expansion",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-022",
+    "role": "technical-writer",
+    "title": "Technical Writer",
+    "version": "1.0.0",
+    "context": "agents/technical-writer/CONTEXT.md",
+    "skills": [
+      "technical-documentation"
+    ],
+    "preferred_profile": "instant",
+    "rollout": "expansion",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-023",
+    "role": "knowledge-engineer",
+    "title": "Knowledge Engineer",
+    "version": "1.0.0",
+    "context": "agents/knowledge-engineer/CONTEXT.md",
+    "skills": [
+      "knowledge-reuse"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  },
+  {
+    "id": "AIC-AG-024",
+    "role": "finops-engineer",
+    "title": "FinOps Engineer",
+    "version": "1.0.0",
+    "context": "agents/finops-engineer/CONTEXT.md",
+    "skills": [
+      "cost-governance"
+    ],
+    "preferred_profile": "medium",
+    "rollout": "mvp",
+    "tools_authorization": "explicit-per-task",
+    "certification_status": "draft"
+  }
+]

@@ -1,0 +1,113 @@
+{
+  "example_only": true,
+  "project_id": "shoppingstore-demo",
+  "initial_status": "BACKLOG",
+  "scheduler": {
+    "event_driven": true,
+    "reconcile_seconds": 60
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "role_id": "AIC-AG-004",
+      "role": "product-owner",
+      "depends_on": [],
+      "objective": "Define approved feature and acceptance criteria"
+    },
+    {
+      "id": "T02",
+      "role_id": "AIC-AG-008",
+      "role": "solution-architect",
+      "depends_on": [
+        "T01"
+      ],
+      "objective": "Design contracts and implementation"
+    },
+    {
+      "id": "T03",
+      "role_id": "AIC-AG-023",
+      "role": "knowledge-engineer",
+      "depends_on": [
+        "T02"
+      ],
+      "objective": "Find compatible certified components"
+    },
+    {
+      "id": "T04",
+      "role_id": "AIC-AG-011",
+      "role": "backend-engineer",
+      "depends_on": [
+        "T03"
+      ],
+      "objective": "Implement backend in isolated workspace"
+    },
+    {
+      "id": "T05",
+      "role_id": "AIC-AG-010",
+      "role": "frontend-engineer",
+      "depends_on": [
+        "T03"
+      ],
+      "objective": "Implement frontend against versioned contract"
+    },
+    {
+      "id": "T06",
+      "role_id": "AIC-AG-016",
+      "role": "qa-engineer",
+      "depends_on": [
+        "T04",
+        "T05"
+      ],
+      "objective": "Execute independent integration and acceptance tests"
+    },
+    {
+      "id": "T07",
+      "role_id": "AIC-AG-017",
+      "role": "security-engineer",
+      "depends_on": [
+        "T04",
+        "T05"
+      ],
+      "objective": "Perform independent security validation"
+    },
+    {
+      "id": "T08",
+      "role_id": "AIC-AG-018",
+      "role": "code-reviewer",
+      "depends_on": [
+        "T04",
+        "T05"
+      ],
+      "objective": "Review implementation independently"
+    },
+    {
+      "id": "T09",
+      "role_id": "AIC-OPS-DO-001",
+      "role": "devsecops-engineer",
+      "depends_on": [
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "objective": "Build and deploy approved staging artifact"
+    },
+    {
+      "id": "T10",
+      "role_id": "AIC-AG-021",
+      "role": "release-manager",
+      "depends_on": [
+        "T09"
+      ],
+      "objective": "Prepare release evidence; require human production approval"
+    },
+    {
+      "id": "T11",
+      "role_id": "AIC-AG-023",
+      "role": "knowledge-engineer",
+      "depends_on": [
+        "T10"
+      ],
+      "objective": "Register component only after mandatory certification gates"
+    }
+  ]
+}

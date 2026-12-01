@@ -6,6 +6,7 @@ __pycache__/
 .env
 
 .env.supabase
+.env.mongodb
 
 .env.local
 

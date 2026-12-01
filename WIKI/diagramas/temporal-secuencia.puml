@@ -1,0 +1,55 @@
+@startuml
+title Temporal - Despacho, aprobación y recuperación
+autonumber
+
+participant "aitomationcore-ai-engine" as Engine
+participant "Platform API" as API
+database "PostgreSQL / outbox" as PG
+participant Despachador as Dispatcher
+participant "Temporal Service" as TS
+participant "Worker Python" as Worker
+participant "Adaptador simulado" as Adapter
+
+Engine -> Engine : Evalúa dependencias y propone asignación
+Engine -> API : Solicita ejecución de tarea elegible
+API -> API : Valida dependencias y permisos
+API -> PG : Guarda solicitud y evento en una transacción
+Dispatcher -> PG : Toma solicitud pendiente
+Dispatcher -> TS : start_workflow con ID estable
+alt workflow nuevo
+  TS --> Dispatcher : Devuelve referencia
+else solicitud repetida
+  TS --> Dispatcher : Ya iniciado
+  Dispatcher -> TS : Reconcilia la ejecución existente
+end
+Dispatcher -> PG : Confirma despacho
+
+TS --> Worker : Entrega tarea de la cola
+Worker -> PG : Verifica dependencias, permisos y presupuesto
+alt necesita aprobación
+  Worker -> PG : Registra espera
+  Worker -> TS : Espera durable con plazo
+  opt el operador registra una decisión
+    API -> PG : Persiste decisión
+    API -> TS : Notifica la decisión
+  end
+  TS --> Worker : Reanuda por señal o vencimiento
+end
+
+alt ejecución autorizada
+  Worker -> PG : Revalida autorización y reserva si aplica
+  Worker -> Adapter : Actividad con clave idempotente
+  opt el worker se reinicia
+    Worker -> TS : Recupera el estado desde el historial
+    Worker -> Adapter : Reconcilia efectos antes de reintentar
+  end
+  Adapter --> Worker : Resultado y evidencias
+  Worker -> PG : Confirma resultado y evento una vez
+else ejecución bloqueada
+  Worker -> PG : Registra el motivo y su evento
+end
+Engine -> API : Consulta estado y resultado de la ejecución
+API -> PG : Lee estado persistido
+PG --> API : Estado y referencias de evidencia
+API --> Engine : Resultado para decidir el siguiente paso
+@enduml

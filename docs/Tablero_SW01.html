@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Asignaciones SW01</title><style>*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#183344;background:#f2f6f7;margin:auto;max-width:1450px;padding:3vw}h1{margin-bottom:0}section{overflow:auto;background:white;border-radius:12px;padding:1em}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.65em;border-bottom:1px solid #d7dfe1;vertical-align:top}th{background:#e6f1ef}button,select{padding:.45em;margin:.15em}button{cursor:pointer}#ready{font-weight:650;color:#075b50}</style><h1>Asignaciones SW01</h1><p>Seguimiento manual de SW01-06 y SW01-07. Cada ID de la tabla lleva el prefijo SW01-. Se guarda el avance en este navegador cuando admite almacenamiento local.</p><label><input id="quota" type="checkbox"> Asignación inicial de tokens disponible</label><p id="ready"></p><p id="active"></p><p id="waiting"></p><p id="schedule"></p><section><table><thead><tr><th>Tarea</th><th>Responsable</th><th>Previas</th><th>Estado y pendiente</th><th>Desbloquea directamente</th><th>Acción</th></tr></thead><tbody id="rows"></tbody></table></section><p>Las tareas listas pueden asignarse en paralelo si cada una dispone de saldo y capacidad. Marque una tarea como completada cuando cumpla su criterio de aceptación. Los permisos y reservas reales corresponden al ejecutor.</p><script>
+const tasks=[
+['06.01','Plan general','Planificador',''],['06.02','Decisiones de arquitectura','Arquitectura','06.01'],['07.01','Plan del catálogo','Planificador','06.01'],['06.03','Reservas y presupuesto','Backend y plataforma','06.01 06.02'],['06.04','Outbox','Integración','06.02'],['06.05','Identidad','Identidad y backend','06.02'],['07.02','Catálogo y políticas','Backend','07.01'],['06.06','Runner OpenHands','DevSecOps','06.02 06.03'],['07.03','Despacho autorizado','Plataforma','07.02 06.03 06.05'],['07.04','Alternativas y reanudación','Orquestación','07.03'],['07.05','Pruebas de políticas','QA','07.04'],['06.07','Prueba integral','QA e integración','06.03 06.04 06.05 06.06 07.03 07.04'],['06.08','Cierre de SW01-06','Director y líder técnico','06.07']
+].map(([id,name,owner,d])=>({id,name,owner,deps:d.split(' ').filter(Boolean)}));
+let state={};try{state=JSON.parse(localStorage.getItem('sw01-plan-v1'))||{}}catch{}
+const quota=document.querySelector('#quota');quota.checked=!!state.quota;
+function save(){try{localStorage.setItem('sw01-plan-v1',JSON.stringify(state))}catch{}render()}
+quota.onchange=()=>{state.quota=quota.checked;save()};
+function render(){let ready=[],active=[],waiting=[];const rows=document.querySelector('#rows');rows.replaceChildren();
+for(const t of tasks){const next=tasks.filter(n=>n.deps.includes(t.id));const missing=t.deps.filter(d=>state[d]!=='done');if(t.id==='06.01'&&!state.quota)missing.push('asignación inicial');const status=state[t.id]||'pending';const available=status==='pending'&&!missing.length;const waits=status==='pending'&&t.deps.some(id=>state[id]!=='done');if(waits)waiting.push(t.id);if(available)ready.push(t.id);if(status==='running')active.push(t.id);
+const row=rows.insertRow();for(const v of [t.id+' · '+t.name,t.owner,t.deps.join(', ')||(t.id==='06.01'?'Asignación inicial':'—'),status==='done'?'Completada':status==='running'?'En curso':available?'Lista para validar autonomía':waits?'Wait_Agent · '+missing.map(id=>id+' ('+tasks.find(dep=>dep.id===id).owner+')').join(', '):'Pendiente de asignación de tokens',next.map(n=>n.id).join(', ')||'—'])row.insertCell().textContent=v;
+const cell=row.insertCell();if(available||status==='running'){const btn=document.createElement('button');btn.textContent=available?'Iniciar':'Completar';btn.onclick=()=>{state[t.id]=available?'running':'done';save()};cell.append(btn)}else if(status==='done'&&!next.some(n=>state[n.id])){const btn=document.createElement('button');btn.textContent='Reabrir';btn.onclick=()=>{delete state[t.id];save()};cell.append(btn)}}
+document.querySelector('#waiting').textContent='Cola Wait_Agent · '+(waiting.join(' · ')||'Vacía');quota.disabled=!!state['06.01'];document.querySelector('#ready').textContent='Listas para asignar · '+(ready.join(' · ')||'Ninguna');document.querySelector('#active').textContent='En curso · '+(active.join(' · ')||'Ninguna')}
+const intervalMs = 60000;
+function reviewQueue() {
+  try {
+    const saved = localStorage.getItem('sw01-plan-v1');
+    if (saved) state = JSON.parse(saved);
+  } catch {}
+  quota.checked = !!state.quota;
+  render();
+  const now = Date.now();
+  const clock = ms => new Date(ms).toLocaleTimeString('es-CO', {timeZone:'America/Bogota'});
+  document.querySelector('#schedule').textContent = 'Revisión local cada 60 s · Última: ' + clock(now) + ' · Próxima prevista: ' + clock(now + intervalMs) + ' (Bogotá, con el tablero abierto)';
+}
+reviewQueue();
+setInterval(reviewQueue, intervalMs);
+</script></html>
