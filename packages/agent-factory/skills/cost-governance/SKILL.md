@@ -2,7 +2,8 @@
 name: cost-governance
 description: "Control AI consumption and forecast cost without sacrificing required quality. Use when assigned finops engineer tasks involving Token accounting, pricing snapshots, reservations, quotas, model routing, cost attribution."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
+  status: "candidate"
   owner-role: "finops-engineer"
 ---
 # Cost Governance
@@ -37,3 +38,7 @@ Cannot grant spending approval or assume subscription covers API; unknown price 
 - cost per certified task
 - reservation accuracy
 Use measured evidence when available; otherwise mark the metric unmeasured. Deliverables must be traceable to acceptance criteria.
+
+## SDLC
+
+Check reusable artifacts and zero-cost options first. Record model/profile, input and output token estimates, cost, currency and applicable limits. Use null for unknown values and send the estimate through the authorized workflow for a reservation decision by FrameworkAgentic.

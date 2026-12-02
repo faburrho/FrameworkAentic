@@ -1,0 +1,366 @@
+{
+  "status": "INTERNAL_MAPPING_NOT_APPRAISAL",
+  "mappings": [
+    {
+      "practice_area": "CAR",
+      "stages": [
+        "S09"
+      ],
+      "evidence": [
+        {
+          "stage": "S09",
+          "artifacts": [
+            "retrospective",
+            "lessons-learned",
+            "improvement-backlog"
+          ],
+          "gate": "Aprendizaje con evidencia; certificación por autoridad del catálogo; nuevo incremento si procede."
+        }
+      ]
+    },
+    {
+      "practice_area": "CM",
+      "stages": [
+        "S03",
+        "S04",
+        "S07"
+      ],
+      "evidence": [
+        {
+          "stage": "S03",
+          "artifacts": [
+            "architecture",
+            "adr",
+            "contracts"
+          ],
+          "gate": "Contratos y ADR versionados; revisión independiente y decisión humana si cambio sensible."
+        },
+        {
+          "stage": "S04",
+          "artifacts": [
+            "technical-notes",
+            "diff-and-pr",
+            "unit-test-report"
+          ],
+          "gate": "PoC OpenHands aprobada para ejecución real; diff/commit verificable y pruebas unitarias."
+        },
+        {
+          "stage": "S07",
+          "artifacts": [
+            "release-notes",
+            "rollback-plan",
+            "deployment-report"
+          ],
+          "gate": "Merge/release por autoridad vigente; CI verificable y rollback probado."
+        }
+      ]
+    },
+    {
+      "practice_area": "DAR",
+      "stages": [
+        "S03"
+      ],
+      "evidence": [
+        {
+          "stage": "S03",
+          "artifacts": [
+            "architecture",
+            "adr",
+            "contracts"
+          ],
+          "gate": "Contratos y ADR versionados; revisión independiente y decisión humana si cambio sensible."
+        }
+      ]
+    },
+    {
+      "practice_area": "EST",
+      "stages": [
+        "S02"
+      ],
+      "evidence": [
+        {
+          "stage": "S02",
+          "artifacts": [
+            "implementation-plan",
+            "sprint-backlog",
+            "risk-register"
+          ],
+          "gate": "DAG sin ciclos, DoR, estimaciones por paso, herramientas y perfiles; autorización de runtime independiente."
+        }
+      ]
+    },
+    {
+      "practice_area": "GOV",
+      "stages": [
+        "S00"
+      ],
+      "evidence": [
+        {
+          "stage": "S00",
+          "artifacts": [
+            "product-brief",
+            "scope-and-risk"
+          ],
+          "gate": "Objetivo, alcance y criterio de valor registrados; cambios estratégicos requieren responsable humano."
+        }
+      ]
+    },
+    {
+      "practice_area": "MC",
+      "stages": [
+        "S02",
+        "S08"
+      ],
+      "evidence": [
+        {
+          "stage": "S02",
+          "artifacts": [
+            "implementation-plan",
+            "sprint-backlog",
+            "risk-register"
+          ],
+          "gate": "DAG sin ciclos, DoR, estimaciones por paso, herramientas y perfiles; autorización de runtime independiente."
+        },
+        {
+          "stage": "S08",
+          "artifacts": [
+            "health-report",
+            "runbook",
+            "incident-log"
+          ],
+          "gate": "Verificación operativa; incidentes y recuperación trazables."
+        }
+      ]
+    },
+    {
+      "practice_area": "MPM",
+      "stages": [
+        "S08",
+        "S09"
+      ],
+      "evidence": [
+        {
+          "stage": "S08",
+          "artifacts": [
+            "health-report",
+            "runbook",
+            "incident-log"
+          ],
+          "gate": "Verificación operativa; incidentes y recuperación trazables."
+        },
+        {
+          "stage": "S09",
+          "artifacts": [
+            "retrospective",
+            "lessons-learned",
+            "improvement-backlog"
+          ],
+          "gate": "Aprendizaje con evidencia; certificación por autoridad del catálogo; nuevo incremento si procede."
+        }
+      ]
+    },
+    {
+      "practice_area": "PI",
+      "stages": [
+        "S07"
+      ],
+      "evidence": [
+        {
+          "stage": "S07",
+          "artifacts": [
+            "release-notes",
+            "rollback-plan",
+            "deployment-report"
+          ],
+          "gate": "Merge/release por autoridad vigente; CI verificable y rollback probado."
+        }
+      ]
+    },
+    {
+      "practice_area": "PLAN",
+      "stages": [
+        "S02"
+      ],
+      "evidence": [
+        {
+          "stage": "S02",
+          "artifacts": [
+            "implementation-plan",
+            "sprint-backlog",
+            "risk-register"
+          ],
+          "gate": "DAG sin ciclos, DoR, estimaciones por paso, herramientas y perfiles; autorización de runtime independiente."
+        }
+      ]
+    },
+    {
+      "practice_area": "PQA",
+      "stages": [
+        "S05",
+        "S06",
+        "S09"
+      ],
+      "evidence": [
+        {
+          "stage": "S05",
+          "artifacts": [
+            "test-report",
+            "traceability-report"
+          ],
+          "gate": "Criterios de aceptación cubiertos y pruebas obligatorias PASS."
+        },
+        {
+          "stage": "S06",
+          "artifacts": [
+            "security-report",
+            "risk-disposition"
+          ],
+          "gate": "Escaneos obligatorios PASS; cero bloqueantes y evidencia independiente."
+        },
+        {
+          "stage": "S09",
+          "artifacts": [
+            "retrospective",
+            "lessons-learned",
+            "improvement-backlog"
+          ],
+          "gate": "Aprendizaje con evidencia; certificación por autoridad del catálogo; nuevo incremento si procede."
+        }
+      ]
+    },
+    {
+      "practice_area": "RDM",
+      "stages": [
+        "S00",
+        "S01"
+      ],
+      "evidence": [
+        {
+          "stage": "S00",
+          "artifacts": [
+            "product-brief",
+            "scope-and-risk"
+          ],
+          "gate": "Objetivo, alcance y criterio de valor registrados; cambios estratégicos requieren responsable humano."
+        },
+        {
+          "stage": "S01",
+          "artifacts": [
+            "requirements-catalog",
+            "acceptance-criteria",
+            "traceability"
+          ],
+          "gate": "RF/RNF versionados, criterios comprobables, fuentes y prioridad; aprobación de requisito en Platform API."
+        }
+      ]
+    },
+    {
+      "practice_area": "RSK",
+      "stages": [
+        "S02",
+        "S06",
+        "S08"
+      ],
+      "evidence": [
+        {
+          "stage": "S02",
+          "artifacts": [
+            "implementation-plan",
+            "sprint-backlog",
+            "risk-register"
+          ],
+          "gate": "DAG sin ciclos, DoR, estimaciones por paso, herramientas y perfiles; autorización de runtime independiente."
+        },
+        {
+          "stage": "S06",
+          "artifacts": [
+            "security-report",
+            "risk-disposition"
+          ],
+          "gate": "Escaneos obligatorios PASS; cero bloqueantes y evidencia independiente."
+        },
+        {
+          "stage": "S08",
+          "artifacts": [
+            "health-report",
+            "runbook",
+            "incident-log"
+          ],
+          "gate": "Verificación operativa; incidentes y recuperación trazables."
+        }
+      ]
+    },
+    {
+      "practice_area": "TS",
+      "stages": [
+        "S03",
+        "S04"
+      ],
+      "evidence": [
+        {
+          "stage": "S03",
+          "artifacts": [
+            "architecture",
+            "adr",
+            "contracts"
+          ],
+          "gate": "Contratos y ADR versionados; revisión independiente y decisión humana si cambio sensible."
+        },
+        {
+          "stage": "S04",
+          "artifacts": [
+            "technical-notes",
+            "diff-and-pr",
+            "unit-test-report"
+          ],
+          "gate": "PoC OpenHands aprobada para ejecución real; diff/commit verificable y pruebas unitarias."
+        }
+      ]
+    },
+    {
+      "practice_area": "VV",
+      "stages": [
+        "S01",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "evidence": [
+        {
+          "stage": "S01",
+          "artifacts": [
+            "requirements-catalog",
+            "acceptance-criteria",
+            "traceability"
+          ],
+          "gate": "RF/RNF versionados, criterios comprobables, fuentes y prioridad; aprobación de requisito en Platform API."
+        },
+        {
+          "stage": "S05",
+          "artifacts": [
+            "test-report",
+            "traceability-report"
+          ],
+          "gate": "Criterios de aceptación cubiertos y pruebas obligatorias PASS."
+        },
+        {
+          "stage": "S06",
+          "artifacts": [
+            "security-report",
+            "risk-disposition"
+          ],
+          "gate": "Escaneos obligatorios PASS; cero bloqueantes y evidencia independiente."
+        },
+        {
+          "stage": "S07",
+          "artifacts": [
+            "release-notes",
+            "rollback-plan",
+            "deployment-report"
+          ],
+          "gate": "Merge/release por autoridad vigente; CI verificable y rollback probado."
+        }
+      ]
+    }
+  ]
+}

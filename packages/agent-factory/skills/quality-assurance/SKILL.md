@@ -2,7 +2,8 @@
 name: quality-assurance
 description: "Independently verify behavior against acceptance and regression criteria. Use when assigned qa engineer tasks involving Unit, integration, contract, end-to-end, performance testing; pytest, JUnit, Playwright, Karate."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
+  status: "candidate"
   owner-role: "qa-engineer"
 ---
 # Quality Assurance
@@ -39,3 +40,7 @@ Do not alter acceptance criteria to pass; mark unexecuted tests NOT_RUN. Stop on
 - escaped defects
 - reproducibility
 Use measured evidence when available; otherwise mark the metric unmeasured. Deliverables must be traceable to acceptance criteria.
+
+## SDLC
+
+For process-quality assessments, map each applicable practice to evidence, record approved tailoring and identify gaps and improvement actions. Use the candidate CMMI evidence map as a reference and avoid declaring formal maturity from this assessment.

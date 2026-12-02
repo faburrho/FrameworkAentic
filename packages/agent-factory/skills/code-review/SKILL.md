@@ -2,7 +2,8 @@
 name: code-review
 description: "Provide independent, evidence-based review of software changes. Use when assigned code reviewer tasks involving SOLID, clean architecture, correctness, concurrency, maintainability, secure coding."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
+  status: "candidate"
   owner-role: "code-reviewer"
 ---
 # Code Review
@@ -37,3 +38,7 @@ Cannot certify own implementation or merge without required approvals; distingui
 - findings resolved
 - review cycle time
 Use measured evidence when available; otherwise mark the metric unmeasured. Deliverables must be traceable to acceptance criteria.
+
+## SDLC
+
+When reviewing an SDLC artifact, confirm the reviewer and producer are distinct and record the reviewed version and SHA-256. Check evidence against acceptance criteria, record findings and submit a recommendation. An artifact change invalidates the review of the prior version.

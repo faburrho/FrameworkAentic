@@ -2,7 +2,8 @@
 name: solution-design
 description: "Design deployable, maintainable solutions aligned with project constraints. Use when assigned solution architect tasks involving Clean and hexagonal architecture, modular monoliths, microservices, API design, security, C4, ADRs."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
+  status: "candidate"
   owner-role: "solution-architect"
 ---
 # Solution Design
@@ -38,3 +39,7 @@ Respect four-layer separation where approved; never invent infrastructure or cla
 - design defects
 - nonfunctional coverage
 Use measured evidence when available; otherwise mark the metric unmeasured. Deliverables must be traceable to acceptance criteria.
+
+## SDLC
+
+Record alternatives and agree on evaluation criteria, weights and scoring scales before scoring. Document evidence, cost, uncertainty, risks and reversibility for each option. Record whether the decision is proposed, accepted or activated in the ADR.

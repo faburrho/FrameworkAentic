@@ -1,0 +1,17 @@
+{
+  "status": "PROPOSED_NOT_ACTIVE",
+  "daily_token_cap": 300000,
+  "max_semantic_corrections_per_incident": 2,
+  "human_daily_paid_approval": true,
+  "default_deny": true,
+  "routine_documentation_target_range": [
+    95,
+    100
+  ],
+  "risk_auto_eligible": [
+    "LOW"
+  ],
+  "medium_requires_explicit_delegation": true,
+  "high_critical_human": true,
+  "dependency_recheck_seconds_proposed": 300
+}

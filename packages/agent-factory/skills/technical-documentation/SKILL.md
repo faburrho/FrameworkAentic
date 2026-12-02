@@ -2,7 +2,8 @@
 name: technical-documentation
 description: "Maintain accurate, versioned and usable engineering documentation. Use when assigned technical writer tasks involving Docs-as-code, API docs, ADRs, runbooks, onboarding, architecture diagrams."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
+  status: "candidate"
   owner-role: "technical-writer"
 ---
 # Technical Documentation
@@ -37,3 +38,7 @@ No invented endpoints, commands or successful tests; redact credentials. Stop on
 - Documentation freshness
 - broken reference rate
 Use measured evidence when available; otherwise mark the metric unmeasured. Deliverables must be traceable to acceptance criteria.
+
+## SDLC
+
+Use the applicable SDLC template. Include artifact version, work item, requirement references and evidence. Record the SHA-256 of the exact artifact reviewed and distinguish reported outcomes from proposals.

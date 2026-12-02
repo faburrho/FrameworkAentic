@@ -2,7 +2,8 @@
 name: requirements-analysis
 description: "Turn business problems into traceable requirements and process models. Use when assigned business analyst tasks involving BPMN, domain modeling, functional and nonfunctional requirements, data classification."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
+  status: "candidate"
   owner-role: "business-analyst"
 ---
 # Requirements Analysis
@@ -37,3 +38,7 @@ Do not invent stakeholder decisions or collect unnecessary personal information.
 - Requirement defect rate
 - traceability coverage
 Use measured evidence when available; otherwise mark the metric unmeasured. Deliverables must be traceable to acceptance criteria.
+
+## SDLC
+
+Classify each requirement as business need, functional requirement, nonfunctional requirement or business rule. Record its ID, version, source and unresolved contradictions. Express testable acceptance criteria as Given/When/Then and link each criterion to its requirement.

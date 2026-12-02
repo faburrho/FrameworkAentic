@@ -2,7 +2,8 @@
 name: agile-delivery
 description: "Make delivery flow transparent and remove coordination impediments. Use when assigned scrum master tasks involving Scrum, Kanban, WIP limits, dependency management, lead time, capacity."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
+  status: "candidate"
   owner-role: "scrum-master"
 ---
 # Agile Delivery
@@ -38,3 +39,7 @@ Do not alter estimates or close tasks without evidence; no unauthorized scope ch
 - blocked time
 - throughput
 Use measured evidence when available; otherwise mark the metric unmeasured. Deliverables must be traceable to acceptance criteria.
+
+## SDLC
+
+Record the sprint goal, prioritized backlog, Definition of Ready and Definition of Done. Link each item to its prerequisite work items and flag dependency cycles and unresolved blockers. Record retrospective actions without changing approved scope.

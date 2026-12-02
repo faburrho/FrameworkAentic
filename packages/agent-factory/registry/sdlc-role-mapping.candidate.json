@@ -1,0 +1,176 @@
+{
+    "status":  "CANDIDATE_NOT_ACTIVE",
+    "source_pack":  "AGENTIC-SDLC-Skills-Pack-0.1.0",
+    "source_archive_sha256":  "c12c45812d88dc1256f3979eb9fd609a5aba969c85d06c9682a0dc4f390e177a",
+    "source_profiles_sha256":  "2442ef6ec6d1fe954e833891aa3e0c21de70bcc6f889cab78ad8fd082745e618",
+    "roles":  [
+                  {
+                      "logical_role":  "architecture-reviewer",
+                      "proposed_registry_role_id":  "AIC-AG-007",
+                      "proposed_registry_role":  "enterprise-architect",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "media",
+                      "review_note":  "Revisor independiente por configuración"
+                  },
+                  {
+                      "logical_role":  "business-analyst",
+                      "proposed_registry_role_id":  "AIC-AG-005",
+                      "proposed_registry_role":  "business-analyst",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "alta",
+                      "review_note":  "Coincidencia exacta"
+                  },
+                  {
+                      "logical_role":  "certification-reviewer",
+                      "proposed_registry_role_id":  "AIC-AG-021",
+                      "proposed_registry_role":  "release-manager",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "baja",
+                      "review_note":  "Preferir reviewer de certificación dedicado"
+                  },
+                  {
+                      "logical_role":  "code-reviewer",
+                      "proposed_registry_role_id":  "AIC-AG-018",
+                      "proposed_registry_role":  "code-reviewer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "alta",
+                      "review_note":  "Coincidencia exacta"
+                  },
+                  {
+                      "logical_role":  "devsecops-engineer",
+                      "proposed_registry_role_id":  "AIC-OPS-DO-001",
+                      "proposed_registry_role":  "devsecops-engineer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "alta",
+                      "review_note":  "Coincidencia exacta"
+                  },
+                  {
+                      "logical_role":  "knowledge-engineer",
+                      "proposed_registry_role_id":  "AIC-AG-023",
+                      "proposed_registry_role":  "knowledge-engineer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "alta",
+                      "review_note":  "Coincidencia exacta"
+                  },
+                  {
+                      "logical_role":  "operations-reviewer",
+                      "proposed_registry_role_id":  "AIC-AG-020",
+                      "proposed_registry_role":  "sre-engineer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "media",
+                      "review_note":  "Revisor separado por identidad"
+                  },
+                  {
+                      "logical_role":  "planner",
+                      "proposed_registry_role_id":  "AIC-AG-006",
+                      "proposed_registry_role":  "scrum-master",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "alta",
+                      "review_note":  "Planificación y dependencias"
+                  },
+                  {
+                      "logical_role":  "plan-reviewer",
+                      "proposed_registry_role_id":  "AIC-AG-018",
+                      "proposed_registry_role":  "code-reviewer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "baja",
+                      "review_note":  "Requiere revisar el alcance del rol"
+                  },
+                  {
+                      "logical_role":  "process-quality-auditor",
+                      "proposed_registry_role_id":  "AIC-AG-016",
+                      "proposed_registry_role":  "qa-engineer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "baja",
+                      "review_note":  "Requiere autoridad de auditoría explícita"
+                  },
+                  {
+                      "logical_role":  "product-analyst",
+                      "proposed_registry_role_id":  "AIC-AG-004",
+                      "proposed_registry_role":  "product-owner",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "media",
+                      "review_note":  "Alias funcional; conservar responsabilidad de discovery"
+                  },
+                  {
+                      "logical_role":  "product-reviewer",
+                      "proposed_registry_role_id":  "AIC-AG-004",
+                      "proposed_registry_role":  "product-owner",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "baja",
+                      "review_note":  "Requiere identidad/configuración de reviewer distinta"
+                  },
+                  {
+                      "logical_role":  "qa-engineer",
+                      "proposed_registry_role_id":  "AIC-AG-016",
+                      "proposed_registry_role":  "qa-engineer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "alta",
+                      "review_note":  "Coincidencia exacta"
+                  },
+                  {
+                      "logical_role":  "quality-auditor",
+                      "proposed_registry_role_id":  "AIC-AG-016",
+                      "proposed_registry_role":  "qa-engineer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "baja",
+                      "review_note":  "Debe separarse identidad y configuración"
+                  },
+                  {
+                      "logical_role":  "release-reviewer",
+                      "proposed_registry_role_id":  "AIC-AG-021",
+                      "proposed_registry_role":  "release-manager",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "media",
+                      "review_note":  "Revisor separado por identidad"
+                  },
+                  {
+                      "logical_role":  "requirements-reviewer",
+                      "proposed_registry_role_id":  "AIC-AG-018",
+                      "proposed_registry_role":  "code-reviewer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "baja",
+                      "review_note":  "Alias provisional; preferir crear reviewer de requisitos"
+                  },
+                  {
+                      "logical_role":  "security-engineer",
+                      "proposed_registry_role_id":  "AIC-AG-017",
+                      "proposed_registry_role":  "security-engineer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "alta",
+                      "review_note":  "Coincidencia exacta"
+                  },
+                  {
+                      "logical_role":  "security-reviewer",
+                      "proposed_registry_role_id":  "AIC-AG-018",
+                      "proposed_registry_role":  "code-reviewer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "baja",
+                      "review_note":  "No sustituye una revisión de seguridad especializada"
+                  },
+                  {
+                      "logical_role":  "software-developer",
+                      "proposed_registry_role_id":  "AIC-AG-011",
+                      "proposed_registry_role":  "backend-engineer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "baja",
+                      "review_note":  "No hay rol genérico; no asumir frontend/backend"
+                  },
+                  {
+                      "logical_role":  "solution-architect",
+                      "proposed_registry_role_id":  "AIC-AG-008",
+                      "proposed_registry_role":  "solution-architect",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "alta",
+                      "review_note":  "Coincidencia exacta"
+                  },
+                  {
+                      "logical_role":  "sre-engineer",
+                      "proposed_registry_role_id":  "AIC-AG-020",
+                      "proposed_registry_role":  "sre-engineer",
+                      "proposed_registry_version":  "1.0.0",
+                      "confidence":  "alta",
+                      "review_note":  "Coincidencia exacta"
+                  }
+              ]
+}
