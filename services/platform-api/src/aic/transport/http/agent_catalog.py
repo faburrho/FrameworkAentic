@@ -10,7 +10,9 @@ from pathlib import Path
 @lru_cache(maxsize=1)
 def roles():
     directory = os.getenv("AGENT_CATALOG_DIR")
-    root = Path(directory) if directory else Path(__file__).resolve().parents[6] / "packages" / "agent-factory"
+    if not directory:
+        raise RuntimeError("AGENT_CATALOG_DIR must point to the central agent catalog")
+    root = Path(directory)
     definitions = json.loads((root / "registry" / "agents.json").read_bytes())
     shared = json.loads((root / "registry" / "shared-skills.json").read_bytes())
     common = [{"name": skill["name"], "version": skill["version"]} for skill in shared]

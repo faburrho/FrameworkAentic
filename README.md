@@ -71,6 +71,8 @@ El repositorio de trabajo está en [GitHub](https://github.com/faburrho/Framewor
 
 Desde la raíz, con Docker Compose v2 (Docker Desktop en Windows):
 
+El build de Platform API lee el cat?logo central en el repositorio hermano `../Agentic-SDLC-Framework/catalog/agent-factory`. Para otra ubicaci?n, configura `CENTRAL_AGENT_CATALOG_CONTEXT` con la ruta absoluta al cat?logo. En ejecuci?n directa de Python, configura `AGENT_CATALOG_DIR` con esa misma ruta.
+
 ```sh
 docker compose -f infra/local/compose.yaml up --build --wait
 ```

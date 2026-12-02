@@ -1,0 +1,27 @@
+@startuml
+title Consulta del catálogo y asignación de un agente
+actor Cliente
+participant "Platform API" as API
+participant "Cargador de catálogo" as Catalogo
+database "PostgreSQL" as DB
+
+Cliente -> API : GET /api/v1/agent-catalog/roles
+API -> API : autenticar solicitante
+API -> Catalogo : obtener roles y versiones
+Catalogo --> API : roles y skills
+API --> Cliente : 200 catálogo
+
+Cliente -> API : PUT /api/v1/projects/{project_id}/agents/{agent_id}
+API -> API : autenticar y resolver organización
+API -> DB : verificar proyecto y agente del ámbito
+DB --> API : proyecto y agente
+API -> Catalogo : resolver role_id y skills habilitadas
+Catalogo --> API : metadatos del rol
+alt Rol o skill inválidos
+  API --> Cliente : 422
+else Rol y skills válidos
+  API -> DB : guardar asignación y versiones
+  DB --> API : asignación persistida
+  API --> Cliente : 200 asignación
+end
+@enduml

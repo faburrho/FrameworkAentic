@@ -23,6 +23,8 @@ SW01-06 queda pendiente. El estado de las demás historias se mantiene en el [ba
 - [Integración de servicios](Integracion.md)
 - [Orquestación de agentes](Orquestacion-de-agentes.md)
 
+- [Integración del catálogo central de AGENTIC](IntegrationLegacy/README.md)
+
 ## Relevo de trabajo
 
 - [Guía de relevo para agentes](Guia-de-relevo.md)
